@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+            background-color: #f0f8ff;
+        }
+        
+        .weather-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        input[type="text"] {
+            padding: 12px;
+            width: 200px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        
+        input[type="submit"] {
+            padding: 12px 24px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        input[type="submit"]:hover {
+            background: #0056b3;
+        }
+        
+        .weather-info {
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .weather-icon {
+            width: 100px;
+            height: 100px;
+        }
+        
+        .temperature {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .description {
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .detail-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .loading {
+            color: #007bff;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+        
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="weather-container">
+        <h1>🌤️ Weather App</h1>
+        <p>Enter a city name to get current weather information</p>
+        
+        <input type="text" id="city" placeholder="Enter city name (e.g., London, Tokyo)" />
+        <input type="submit" id="weatherBtn" value="Get Weather" />
+        
+        <div id="loading" class="loading" style="display: none;">
+            Loading weather data...
+        </div>
+        
+        <div id="error" class="error" style="display: none;"></div>
+        
+        <div id="weatherData" class="weather-info">
+            <img src="" id="weatherIcon" class="weather-icon" alt="Weather Icon">
+            <div class="temperature" id="temperature"></div>
+            <div class="description" id="description"></div>
+            <div id="cityName" style="font-size: 20px; margin-bottom: 20px;"></div>
+            
+            <div class="details">
+                <div class="detail-item">
+                    <strong>Feels Like</strong><br>
+                    <span id="feelsLike"></span>
+                </div>
+                <div class="detail-item">
+                    <strong>Humidity</strong><br>
+                    <span id="humidity"></span>
+                </div>
+                <div class="detail-item">
+                    <strong>Wind Speed</strong><br>
+                    <span id="windSpeed"></span>
+                </div>
+                <div class="detail-item">
+                    <strong>Pressure</strong><br>
+                    <span id="pressure"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="weather.js"></script>
+</body>
+</html>
